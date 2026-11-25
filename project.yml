@@ -23,7 +23,7 @@ targets:
     info:
       path: Sources/Info.plist
       properties:
-        CFBundleDisplayName: BandFace
+        CFBundleDisplayName: BandFace RPK
         # Якщо мова iPhone не українська й не російська — показуємо англійську
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [uk, en, ru]
@@ -47,21 +47,29 @@ targets:
           - CFBundleTypeName: Xiaomi watch face
             LSHandlerRank: Owner
             LSItemContentTypes: [app.bandface.watchface]
+          - CFBundleTypeName: Xiaomi RPK application
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.voronoff2803.bandface.rpkfile]
         UTImportedTypeDeclarations:
           - UTTypeIdentifier: app.bandface.watchface
             UTTypeDescription: Xiaomi watch face
             UTTypeConformsTo: [public.data]
             UTTypeTagSpecification:
               public.filename-extension: [bin, face]
+          - UTTypeIdentifier: com.voronoff2803.bandface.rpkfile
+            UTTypeDescription: Xiaomi RPK application
+            UTTypeConformsTo: [public.data, public.archive]
+            UTTypeTagSpecification:
+              public.filename-extension: [rpk]
         # проєкти редактора (Documents/FaceProjects) видно й можна змінювати в застосунку «Файли»
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.bandface.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.voronoff2803.bandface.rpk
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
-        CURRENT_PROJECT_VERSION: "1"
+        CURRENT_PROJECT_VERSION: "2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       configs:
         # Менший застосунок: без символів налагодження й невикористаного коду, оптимізація під розмір

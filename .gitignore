@@ -1,3 +1,5 @@
 .DS_Store
 BandFace.xcodeproj/
 build/
+Sources/Info.plist
+FaceEditor/Info.plist

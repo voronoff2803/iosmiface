@@ -1,0 +1,16 @@
+{
+  "purpose": "Wire field references for the independently implemented RPK extension; no third-party implementation source copied.",
+  "sources": [
+    {
+      "artifact": "User-supplied Android APK com.miband11.watchfaces 1.1",
+      "sha256": "14e583f356a6ceccea5c481d6d73eecc0b6cca7518aab23d317b3953f2462c99",
+      "classes": ["XiaomiRpkService (hq4)", "XiaomiDataUploadService (zp4)", "Rpk", "RpkInfo", "RpkInfoList", "RpkInstallStart"],
+      "observations": ["Command.rpk field22", "list20/0, install20/1", "Rpk.info2 {id1, versionCode2, size3}", "install response22.3.1 is0 when accepted", "upload type64 and envelope00 40"]
+    },
+    {
+      "url": "https://codeberg.org/Freeyourgadget/Gadgetbridge/src/commit/bd56cf31027d47e496b913da7af183f4345a1745/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiRpkService.java",
+      "observation": "delete20/3 -> Rpk.del5 {id1, sha2}; SHA bytes come from fresh list. Deletion may have no response; verify by list."
+    }
+  ],
+  "verification": "Synthetic stored/deflated ZIP fixtures and simulated protocol tests; real Mi Band11 RPK install/delete not yet verified. Existing IDs require explicit deletion before install to avoid false-positive update verification."
+}
